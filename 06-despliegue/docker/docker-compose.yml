@@ -1,0 +1,28 @@
+# Katas Spa - Despliegue con contenedores (Ubuntu + Apache + MySQL)
+# Evidencia GA10-220501097-AA5-EV01 - Juan Sebastian Garzon Martinez
+# Ejecutar en esta carpeta:  docker compose up -d
+services:
+  apache:
+    image: ubuntu/apache2:latest        # Imagen oficial de Canonical basada en Ubuntu
+    container_name: katas-apache
+    ports:
+      - "8090:80"                       # http://localhost:8090
+    volumes:
+      - ./web:/var/www/html             # Archivos del sitio
+    depends_on:
+      - mysql
+
+  mysql:
+    image: ubuntu/mysql:latest          # MySQL sobre Ubuntu (Canonical)
+    container_name: katas-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: KatasSpa2026
+      MYSQL_DATABASE: katas_spa
+    ports:
+      - "3307:3306"                     # 3307 para no chocar con el MySQL de XAMPP
+    volumes:
+      - ../../database/katas_spa.sql:/docker-entrypoint-initdb.d/katas_spa.sql
+      - datos-mysql:/var/lib/mysql
+
+volumes:
+  datos-mysql:
