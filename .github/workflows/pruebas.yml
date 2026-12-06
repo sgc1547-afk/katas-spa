@@ -1,0 +1,40 @@
+# Integracion continua de Katas Spa
+# Cada push o pull request compila los modulos y ejecuta las pruebas unitarias.
+name: Pruebas Katas Spa
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+
+jobs:
+  java:
+    name: Modulos Java (JUnit 5)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        modulo: [ 01-jdbc-crud, 02-web-servlets, 03-api-springboot ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Compilar y probar ${{ matrix.modulo }}
+        run: mvn -B test
+        working-directory: ${{ matrix.modulo }}
+
+  frontend:
+    name: Frontend React (build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install
+        working-directory: 04-frontend-react
+      - run: npm run build
+        working-directory: 04-frontend-react
