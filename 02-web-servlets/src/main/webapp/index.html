@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Katas Spa</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="index.html">KATAS SPA</a>
+    <nav>
+      <a class="activo" href="index.html">Registro</a>
+      <a href="citas">Citas</a>
+      <a href="citas?accion=nueva">Agendar</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <section class="tarjeta">
+      <h1>Registro de clientes</h1>
+      <p>Formulario HTML que envia los datos por el metodo POST al servlet <code>/clientes</code>.</p>
+
+      <form action="clientes" method="post">
+        <div class="fila">
+          <label>Nombre
+            <input type="text" name="nombre" required maxlength="80">
+          </label>
+          <label>Apellido
+            <input type="text" name="apellido" required maxlength="80">
+          </label>
+        </div>
+        <div class="fila">
+          <label>Correo
+            <input type="email" name="correo" required maxlength="100">
+          </label>
+          <label>Telefono
+            <input type="tel" name="telefono" required pattern="[0-9]{7,10}" title="Entre 7 y 10 digitos">
+          </label>
+        </div>
+        <button type="submit">Registrar</button>
+      </form>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Consultar citas</h2>
+      <p>Este formulario usa el metodo GET para ir al listado de citas.</p>
+      <form action="citas" method="get">
+        <button type="submit">Ver citas agendadas</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

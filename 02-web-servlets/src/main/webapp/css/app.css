@@ -1,0 +1,86 @@
+/* Estilos del modulo web de Katas Spa (misma paleta del sitio principal) */
+:root {
+  --sage: #87968f;
+  --sage-deep: #66776e;
+  --cream: #f1ede4;
+  --ink: #303936;
+  --line: #d6d6ce;
+  --error: #a23b3b;
+  --ok: #3f6f4f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Montserrat", Arial, sans-serif;
+  color: var(--ink);
+  background: #f4f2ec;
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: var(--sage-deep);
+}
+
+.barra a { color: #fff; text-decoration: none; }
+.marca { font-size: 22px; font-weight: 700; letter-spacing: 3px; }
+.barra nav a { margin-left: 24px; font-weight: 600; padding-bottom: 4px; }
+.barra nav a.activo, .barra nav a:hover { border-bottom: 2px solid #fff; }
+
+.contenedor { width: min(1000px, 92%); margin: 40px auto; }
+
+.tarjeta {
+  background: var(--cream);
+  padding: 32px;
+  margin-bottom: 28px;
+  border: 1px solid var(--line);
+}
+
+h1, h2 { font-family: Georgia, serif; font-weight: 400; margin-top: 0; }
+
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+label { display: block; margin-bottom: 18px; font-size: 13px; font-weight: 700; }
+
+input, select, textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  font: inherit;
+  background: #fff;
+}
+
+button, .boton {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 0;
+  background: var(--sage-deep);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button.peligro { background: var(--error); }
+
+.alerta { padding: 14px 18px; margin-bottom: 20px; font-weight: 600; }
+.alerta.error { background: #f6dede; color: var(--error); }
+.alerta.ok { background: #dcebdf; color: var(--ok); }
+
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; font-size: 14px; }
+th { background: var(--sage); color: #fff; }
+td form { display: inline; }
+td .boton, td button { padding: 6px 12px; font-size: 13px; }
+
+.encabezado-lista { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+
+@media (max-width: 700px) {
+  .fila { grid-template-columns: 1fr; }
+  .barra { flex-direction: column; gap: 10px; }
+}

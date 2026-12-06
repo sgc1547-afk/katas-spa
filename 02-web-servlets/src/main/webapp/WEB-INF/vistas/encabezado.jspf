@@ -1,0 +1,19 @@
+<%-- Fragmento reutilizable: encabezado y mensajes. Se incluye con la directiva include --%>
+<%@ page import="co.katasspa.web.util.Html" %>
+<header class="barra">
+  <a class="marca" href="<%= request.getContextPath() %>/index.html">KATAS SPA</a>
+  <nav>
+    <a href="<%= request.getContextPath() %>/index.html">Registro</a>
+    <a href="<%= request.getContextPath() %>/citas">Citas</a>
+    <a href="<%= request.getContextPath() %>/citas?accion=nueva">Agendar</a>
+  </nav>
+</header>
+<%
+    // Mensajes que vienen del servlet (request) o de una redireccion (sesion)
+    Object mensajeOk = request.getAttribute("mensaje") != null
+            ? request.getAttribute("mensaje") : session.getAttribute("mensaje");
+    Object mensajeError = request.getAttribute("error") != null
+            ? request.getAttribute("error") : session.getAttribute("error");
+    session.removeAttribute("mensaje");
+    session.removeAttribute("error");
+%>
