@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Katas Spa</string>
+    <string name="titulo_servicios">Nuestros servicios</string>
+    <string name="boton_agendar">Agendar cita</string>
+    <string name="cargando">Cargando servicios...</string>
+    <string name="sin_conexion">No hay conexion con la API. Verifique que el backend este encendido.</string>
+</resources>
