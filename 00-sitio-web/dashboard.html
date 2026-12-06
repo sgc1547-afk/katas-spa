@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Katas Spa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero page-hero compact-hero">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a class="brand" href="index.html">KATAS SPA</a>
+      <div class="nav-links">
+        <a href="promociones.html">Promociones</a>
+        <a href="servicios.html">Servicios</a>
+        <a class="active" href="dashboard.html">Dashboard</a>
+        <a href="index.html">Inicio</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="dashboard-page">
+    <section class="dashboard container">
+      <div class="dashboard-header">
+        <div>
+          <p class="dashboard-eyebrow">Administración</p>
+          <h1>Registro de usuarios</h1>
+        </div>
+        <div class="dashboard-actions">
+          <a class="dashboard-button secondary" href="contacto.html">Nuevo registro</a>
+          <button class="dashboard-button" id="clear-registers" type="button">Limpiar registros</button>
+        </div>
+      </div>
+
+      <div class="dashboard-stats">
+        <article>
+          <span>Usuarios registrados</span>
+          <strong id="total-users">0</strong>
+        </article>
+        <article>
+          <span>Último registro</span>
+          <strong id="last-register">Sin registros</strong>
+        </article>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Mensaje</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="registers-body"></tbody>
+        </table>
+        <p class="empty-state" id="empty-state">No hay usuarios registrados.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tableBody = document.getElementById("registers-body");
+    const emptyState = document.getElementById("empty-state");
+    const totalUsers = document.getElementById("total-users");
+    const lastRegister = document.getElementById("last-register");
+
+    function renderRegisters() {
+      const registros = JSON.parse(localStorage.getItem("katasContactos") || "[]");
+      tableBody.innerHTML = "";
+
+      registros.forEach((registro) => {
+        const fila = document.createElement("tr");
+        fila.innerHTML = `
+          <td>${escapeHTML(registro.nombre)}</td>
+          <td>${escapeHTML(registro.correo)}</td>
+          <td>${escapeHTML(registro.mensaje || "Sin mensaje")}</td>
+          <td>${escapeHTML(registro.fecha)}</td>
+        `;
+        tableBody.appendChild(fila);
+      });
+
+      totalUsers.textContent = registros.length;
+      lastRegister.textContent = registros[0]?.fecha || "Sin registros";
+      emptyState.hidden = registros.length > 0;
+    }
+
+    function escapeHTML(value) {
+      const div = document.createElement("div");
+      div.textContent = value;
+      return div.innerHTML;
+    }
+
+    document.getElementById("clear-registers").addEventListener("click", () => {
+      if (confirm("¿Deseas eliminar todos los registros?")) {
+        localStorage.removeItem("katasContactos");
+        renderRegisters();
+      }
+    });
+
+    renderRegisters();
+  </script>
+</body>
+</html>

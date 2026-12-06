@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | Katas Spa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero page-hero compact-hero">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a class="brand" href="index.html">KATAS SPA</a>
+      <div class="nav-links">
+        <a href="promociones.html">Promociones</a>
+        <a href="servicios.html">Servicios</a>
+        <a class="active" href="contacto.html">Contacto</a>
+        <a href="index.html">Inicio</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="contact-panel">
+      <div class="contact-card">
+        <h1>Contáctanos</h1>
+        <p>Para asesoría, dudas sobre los servicios, agendamiento y paquetes con nuestros productos, escríbenos.</p>
+        <form id="contact-form">
+          <div class="form-row">
+            <label>Nombre<input type="text" name="nombre" required></label>
+            <label>Correo<input type="email" name="correo" required></label>
+          </div>
+          <label>Mensaje<textarea name="mensaje" rows="4"></textarea></label>
+          <button type="submit">Enviar</button>
+        </form>
+        <a class="dashboard-link" href="dashboard.html">Ver registros de usuarios</a>
+      </div>
+      <a class="back-button" href="index.html">Inicio</a>
+    </section>
+  </main>
+  <script>
+    const contactForm = document.getElementById("contact-form");
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const data = new FormData(contactForm);
+      const registro = {
+        nombre: data.get("nombre").trim(),
+        correo: data.get("correo").trim(),
+        mensaje: data.get("mensaje").trim(),
+        fecha: new Date().toLocaleString("es-ES")
+      };
+
+      const registros = JSON.parse(localStorage.getItem("katasContactos") || "[]");
+      registros.unshift(registro);
+      localStorage.setItem("katasContactos", JSON.stringify(registros));
+
+      contactForm.reset();
+      alert("Registro enviado correctamente.");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Compilados y dependencias (no se suben a GitHub)
+target/
+node_modules/
+dist/
+build/
+.gradle/
+*.class
+*.log
+.env
+
+# Archivos de los IDE
+.idea/
+.vscode/
+*.iml
+local.properties
